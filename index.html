@@ -529,19 +529,28 @@ const VIEWS = [
       { icon: '≡', iconBg: 'oklch(0.55 0.15 145 / 0.1)', iconColor: 'oklch(0.45 0.15 145)', name: 'Process Catalogue', sub: 'Detailed process descriptions that explain how work is executed end to end.', href: `${BASE}/operations/processcatalogue.html`, chip: null },
       { icon: '§', iconBg: 'oklch(0.55 0.15 145 / 0.1)', iconColor: 'oklch(0.45 0.15 145)', name: 'Procedures', sub: 'Detailed procedures for tasks executed in accordance with policy.', href: `${BASE}/procedure/procedurelist.html`, chip: null },
       { icon: '⋮⋮', iconBg: 'oklch(0.55 0.15 145 / 0.1)', iconColor: 'oklch(0.45 0.15 145)', name: 'Work Item Catalogue', sub: 'Catalogue of work items on hand and KPI tracking.', href: `${BASE}/operations/activities.html`, chip: null },
-    ]
+     ]
   },
+  {
+  id: 'Investigation',
+  label: 'Investigations View',
+  dot: 'oklch(0.55 0.15 145)',
+  accent: 'oklch(0.55 0.15 145)',
+  chipClass: 'chip-green',
+  chipText: 'Operations',
+  desc: 'Detailed processes for Investigation Pilot phase 3 PPR only.',
+  links: [
     {
-    id: 'Investigation',
-    label: 'Investigations View',
-    dot: 'oklch(0.55 0.15 145)',
-    accent: 'oklch(0.55 0.15 145)',
-    chipClass: 'chip-green',
-    chipText: 'Operations',
-    desc: 'Detailed processes for Investigation Pilot phase 3 PPR only.',
-    links: [
-      { icon: '⊞', iconBg: 'oklch(0.55 0.15 145 / 0.1)', iconColor: 'oklch(0.45 0.15 145)', name: 'LTX Investigation Pilot Phase 3', sub: 'Detailed processes for Investigation Pilot phase 3 PPR only.', href: `${BASE}Investigation/Investigations_Pilot_BRD_viewer_v1.7.html`, chip: null },
-  },
+      icon: '⊞',
+      iconBg: 'oklch(0.55 0.15 145 / 0.1)',
+      iconColor: 'oklch(0.45 0.15 145)',
+      name: 'LTX Investigation Pilot Phase 3',
+      sub: 'Detailed processes for Investigation Pilot phase 3 PPR only.',
+      href: `${BASE}/Investigation/Investigations_Pilot_BRD_viewer_v1.7.html`,
+      chip: null
+    }
+  ]
+},
   {
     id: 'debt',
     label: 'Debt Management View',

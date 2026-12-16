@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investigation Case Management: Capability Map</title>
+<style>
+:root{--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--acc:#0f4c81}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:#f8fafc;font-size:14px;line-height:1.45}
+header{background:var(--acc);color:#fff;padding:22px 28px} header h1{margin:0 0 4px;font-size:21px;font-weight:600} header p{margin:0;opacity:.85;font-size:13px}
+.stats{display:flex;flex-wrap:wrap;gap:14px;padding:16px 28px;background:#fff;border-bottom:1px solid var(--line)}
+.stat b{display:block;font-size:20px} .stat span{color:var(--sub);font-size:12px}
+.wrap{padding:18px 28px 40px}
+.key{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:var(--sub)}
+.cap{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px}
+.head{display:flex;gap:12px} .head h3{margin:0 0 3px;font-size:16px} .desc{margin:0;color:#374151}
+.id{background:var(--acc);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin:12px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+h5{margin:0 0 6px;font-size:11px;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
+.subs{margin:0;padding-left:18px} .subs li{margin-bottom:3px}
+details{margin-bottom:4px} details summary{cursor:pointer;color:var(--acc);font-size:13px} details .n{color:var(--sub);font-size:12px}
+details ul{margin:4px 0 0;padding-left:18px;font-size:12px;color:#374151}
+.req{border-top:1px solid var(--line);padding-top:10px}
+.lbl{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+.bar{display:flex;height:10px;border-radius:3px;overflow:hidden;background:#e5e7eb}
+.legend{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px} .chip{font-size:11px;display:inline-flex;align-items:center;gap:3px} .chip i{width:9px;height:9px;border-radius:2px;display:inline-block}
+details ul.ev{margin:2px 0 0;padding-left:14px;font-size:11px;color:var(--sub)}
+footer{color:var(--sub);font-size:12px;padding:0 28px 28px}
+</style></head><body>
+<header><h1>Investigation Case Management: Capability Map</h1>
+<p>Eight capabilities. Process models are shown as the realising layer beneath each capability.</p></header>
+<div class="stats">
+ <div class="stat"><b>8</b><span>Capabilities</span></div>
+ <div class="stat"><b>19</b><span>Sub-capabilities</span></div>
+ <div class="stat"><b>16</b><span>Process models realising them (L2)</span></div>
+ <div class="stat"><b>162</b><span>Requirements mapped (each counted once per capability)</span></div>
+</div>
+<div class="wrap">
+<div class="key">Requirement colours: <span class="chip"><i style="background:#15803d"></i>Mapped</span> <span class="chip"><i style="background:#b45309"></i>Partial</span> <span class="chip"><i style="background:#1d4ed8"></i>New</span> <span class="chip"><i style="background:#7c3aed"></i>Cross-cutting</span>. Four orchestration-level requirements sit at L1 and are not assigned to a capability.</div>
+<section class="cap">
+<div class="head"><span class="id">1</span><div><h3>Case intake and creation</h3><p class="desc">Ability to bring investigation records into the case system as queued cases.</p></div></div>
+<div class="grid">
+ <div><h5>Sub-capabilities</h5><ul class="subs"><li>Investigation record ingestion<ul class="ev"><li>Request investigation import</li><li>Validate investigation record</li><li>Load investigation workbook</li></ul></li><li>Intake exception management<ul class="ev"><li>Record import exception</li><li>Resolve import exception</li></ul></li></ul></div>
+ <div><h5>Realised by (process models)</h5><details><summary>Ingest investigation record <span class="n">(5 activities)</span></summary><ul><li>Request investigation import</li><li>Validate investigation record</li><li>Check existing investigation</li><li>Record import exception</li><li>Resolve import exception</li></ul></details></div>
+</div>
+<div class="req"><span class="lbl">Requirements: 13 · Mapped 62%</span><div class="bar"><span style="width:61.5%;background:#15803d" title="Mapped: 8"></span><span style="width:15.4%;background:#b45309" title="Partial: 2"></span><span style="width:23.1%;background:#7c3aed" title="Cross-cutting: 3"></span></div><div class="legend"><span class="chip"><i style="background:#15803d"></i>Mapped 8</span><span class="chip"><i style="background:#b45309"></i>Partial 2</span><span class="chip"><i style="background:#7c3aed"></i>Cross-cutting 3</span></div></div>
+</section><section class="cap">
+<div class="head"><span class="id">2</span><div><h3>Case allocation and workload</h3><p class="desc">Ability to assign queued cases to investigators.</p></div></div>
+<div class="grid">
+ <div><h5>Sub-capabilities</h5><ul class="subs"><li>Case assignment<ul class="ev"><li>Identify eligible investigators</li><li>Apply assignment rules</li><li>Assign investigation case</li></ul></li><li>Manual allocation<ul class="ev"><li>Route case to team leader queue</li><li>Allocate case manually</li></ul></li></ul></div>
+ <div><h5>Realised by (process models)</h5><details><summary>Allocate investigation case <span class="n">(8 activities)</span></summary><ul><li>Identify eligible investigators</li><li>Apply assignment rules</li><li>Assign investigation case</li><li>Expose assigned case</li><li>Route case to team leader queue</li><li>Allocate case manually</li><li>Request e-Sys case flags at creation</li><li>Confirm e-Sys flags applied at creation</li></ul></details></div>
+</div>
+<div class="req"><span class="lbl">Requirements: 13 · Mapped 54%</span><div class="bar"><span style="width:53.8%;background:#15803d" title="Mapped: 7"></span><span style="width:7.7%;background:#b45309" title="Partial: 1"></span><span style="width:15.4%;background:#1d4ed8" title="New: 2"></span><span style="width:23.1%;background:#7c3aed" title="Cross-cutting: 3"></span></div><div class="legend"><span class="chip"><i style="background:#15803d"></i>Mapped 7</span><span class="chip"><i style="background:#b45309"></i>Partial 1</span><span class="chip"><i style="background:#1d4ed8"></i>New 2</span><span class="chip"><i style="background:#7c3aed"></i>Cross-cutting 3</span></div></div>
+</section><section class="cap">
+<div class="head"><span class="id">3</span><div><h3>Investigation conduct and evidence</h3><p class="desc">Ability to progress a case to findings and record the work done.</p></div></div>
+<div class="grid">
+ <div><h5>Sub-capabilities</h5><ul class="subs"><li>Investigation work<ul class="ev"><li>Perform investigation action</li><li>Evaluate case context</li><li>Assess evidence readiness</li></ul></li><li>Investigation activity recording<ul class="ev"><li>Record completed action</li><li>Record investigation time</li><li>Update evidence register</li></ul></li></ul></div>
+ <div><h5>Realised by (process models)</h5><details><summary>Conduct investigation <span class="n">(6 activities)</span></summary><ul><li>Review investigation context</li><li>Confirm investigation scope</li><li>Create investigation and evidence plan</li><li>Perform investigation action</li><li>Reassess investigation</li><li>Assess evidence readiness</li></ul></details></div>
+</div>
+<div class="req"><span class="lbl">Requirements: 23 · Mapped 48%</span><div class="bar"><span style="width:47.8%;background:#15803d" title="Mapped: 11"></span><span style="width:13.0%;background:#b45309" title="Partial: 3"></span><span style="width:13.0%;background:#1d4ed8" title="New: 3"></span><span style="width:26.1%;background:#7c3aed" title="Cross-cutting: 6"></span></div><div class="legend"><span class="chip"><i style="background:#15803d"></i>Mapped 11</span><span class="chip"><i style="background:#b45309"></i>Partial 3</span><span class="chip"><i style="background:#1d4ed8"></i>New 3</span><span class="chip"><i style="background:#7c3aed"></i>Cross-cutting 6</span></div></div>
+</section><section class="cap">
+<div class="head"><span class="id">4</span><div><h3>Notice management</h3><p class="desc">Ability to prepare, approve, issue and follow up notices of investigation.</p></div></div>
+<div class="grid">
+ <div><h5>Sub-capabilities</h5><ul class="subs"><li>Notice preparation<ul class="ev"><li>Generate draft NOI</li><li>Review draft NOI</li><li>Submit NOI for approval</li></ul></li><li>Notice approval<ul class="ev"><li>Assign NOI reviewer</li><li>Review notice</li><li>Record approval</li></ul></li><li>Notice issue<ul class="ev"><li>Select issue channel</li><li>Send approved NOI</li><li>Post NOI</li></ul></li><li>Customer response tracking<ul class="ev"><li>Set customer response due date</li><li>Receive customer reply</li><li>Email NOI reminder</li></ul></li><li>Customer reply assessment<ul class="ev"><li>Associate reply with case</li><li>Review customer reply</li></ul></li><li>Notice non-delivery recovery<ul class="ev"><li>Record delivery failure</li><li>Change delivery address in e-Sys</li></ul></li></ul></div>
+ <div><h5>Realised by (process models)</h5><details><summary>Prepare notice of investigation <span class="n">(6 activities)</span></summary><ul><li>Validate NOI recipient</li><li>Generate draft NOI</li><li>Review draft NOI</li><li>Submit NOI for approval</li><li>Cancel case with reason</li><li>Advise on case cancellation</li></ul></details><details><summary>Approve notice of investigation <span class="n">(1 activities)</span></summary><ul><li>Review notice</li></ul></details><details><summary>Issue notice of investigation <span class="n">(10 activities)</span></summary><ul><li>Select issue channel</li><li>Prepare outbound email</li><li>Revalidate recipient and version</li><li>Send approved NOI</li><li>Track email delivery</li><li>Record issue evidence</li><li>File NOI in CM10</li><li>Print NOI for posting</li><li>Resolve recipient or version conflict</li><li>Start NOI service-level clock</li></ul></details><details><summary>Obtain notice of investigation response <span class="n">(1 activities)</span></summary><ul><li>Confirm correspondence sent to best available address</li></ul></details><details><summary>Assess customer reply <span class="n">(9 activities)</span></summary><ul><li>Identify existing case</li><li>Associate reply with case</li><li>File reply in CM10</li><li>Review customer reply</li><li>Record paper reply on case</li><li>Route reply to team leader queue</li><li>Send reply acknowledgement by email</li><li>Acknowledge paper reply to customer</li><li>Prompt investigator to review reply</li></ul></details><details><summary>Resolve NOI non-delivery <span class="n">(5 activities)</span></summary><ul><li>Record delivery failure</li><li>Flag NOI non-delivery on case</li><li>Change delivery address in e-Sys</li><li>Send NOI to conflict property</li><li>Stop NOI service-level clock</li></ul></details></div>
+</div>
+<div class="req"><span class="lbl">Requirements: 53 · Mapped 34%</span><div class="bar"><span style="width:34.0%;background:#15803d" title="Mapped: 18"></span><span style="width:28.3%;background:#b45309" title="Partial: 15"></span><span style="width:18.9%;background:#1d4ed8" title="New: 10"></span><span style="width:18.9%;background:#7c3aed" title="Cross-cutting: 10"></span></div><div class="legend"><span class="chip"><i style="background:#15803d"></i>Mapped 18</span><span class="chip"><i style="background:#b45309"></i>Partial 15</span><span class="chip"><i style="background:#1d4ed8"></i>New 10</span><span class="chip"><i style="background:#7c3aed"></i>Cross-cutting 10</span></div></div>
+</section><section class="cap">
+<div class="head"><span class="id">5</span><div><h3>Outcome decision and issue</h3><p class="desc">Ability to approve findings and issue the investigation outcome to the customer.</p></div></div>
+<div class="grid">
+ <div><h5>Sub-capabilities</h5><ul class="subs"><li>Findings approval<ul class="ev"><li>Submit file for review</li><li>Review investigation file</li></ul></li><li>Outcome issue<ul class="ev"><li>Issue investigation outcome</li><li>Process assessment amendments</li></ul></li></ul></div>
+ <div><h5>Realised by (process models)</h5><details><summary>Approve investigation findings <span class="n">(3 activities)</span></summary><ul><li>Submit file for review</li><li>Review investigation file</li><li>Make review changes</li></ul></details><details><summary>Issue investigation outcome <span class="n">(6 activities)</span></summary><ul><li>Process assessment amendments</li><li>Advise assessment issue date</li><li>Check completed amendments</li><li>Issue investigation outcome</li><li>Request processing correction</li><li>Correct assessment amendments</li></ul></details></div>
+</div>
+<div class="req"><span class="lbl">Requirements: 18 · Mapped 56%</span><div class="bar"><span style="width:55.6%;background:#15803d" title="Mapped: 10"></span><span style="width:44.4%;background:#b45309" title="Partial: 8"></span></div><div class="legend"><span class="chip"><i style="background:#15803d"></i>Mapped 10</span><span class="chip"><i style="background:#b45309"></i>Partial 8</span></div></div>
+</section><section class="cap">
+<div class="head"><span class="id">6</span><div><h3>Case closure and control</h3><p class="desc">Ability to monitor case milestones and close cases once assessments are issued.</p></div></div>
+<div class="grid">
+ <div><h5>Sub-capabilities</h5><ul class="subs"><li>Milestone monitoring<ul class="ev"><li>Track milestone status</li><li>Trigger breach escalation</li></ul></li><li>Case closure<ul class="ev"><li>Set case status to closed</li><li>Finalise investigation documents in EDRM</li></ul></li></ul></div>
+ <div><h5>Realised by (process models)</h5><details><summary>Monitor case milestones <span class="n">(3 activities)</span></summary><ul><li>Trigger warning action</li><li>Trigger breach escalation</li><li>Complete milestone</li></ul></details><details><summary>Close investigation case <span class="n">(0 activities)</span></summary><ul></ul></details></div>
+</div>
+<div class="req"><span class="lbl">Requirements: 26 · Mapped 54%</span><div class="bar"><span style="width:53.8%;background:#15803d" title="Mapped: 14"></span><span style="width:19.2%;background:#b45309" title="Partial: 5"></span><span style="width:15.4%;background:#1d4ed8" title="New: 4"></span><span style="width:11.5%;background:#7c3aed" title="Cross-cutting: 3"></span></div><div class="legend"><span class="chip"><i style="background:#15803d"></i>Mapped 14</span><span class="chip"><i style="background:#b45309"></i>Partial 5</span><span class="chip"><i style="background:#1d4ed8"></i>New 4</span><span class="chip"><i style="background:#7c3aed"></i>Cross-cutting 3</span></div></div>
+</section><section class="cap">
+<div class="head"><span class="id">7</span><div><h3>Customer and conflict data change handling</h3><p class="desc">Ability to keep in-flight cases current when source data changes.</p></div></div>
+<div class="grid">
+ <div><h5>Sub-capabilities</h5><ul class="subs"><li>Customer detail change management<ul class="ev"><li>Identify affected in-flight case</li><li>Update customer details on case</li></ul></li><li>Conflict data change management<ul class="ev"><li>Identify affected in-flight case</li><li>Update conflict data on case</li></ul></li></ul></div>
+ <div><h5>Realised by (process models)</h5><details><summary>Apply customer detail change to case <span class="n">(4 activities)</span></summary><ul><li>Identify affected in-flight case</li><li>Update customer details on case</li><li>Flag customer detail change on case</li><li>Review customer detail change</li></ul></details><details><summary>Apply conflict data change to case <span class="n">(4 activities)</span></summary><ul><li>Identify affected in-flight case</li><li>Update conflict data on case</li><li>Flag conflict data change on case</li><li>Review conflict data change</li></ul></details></div>
+</div>
+<div class="req"><span class="lbl">Requirements: 6 · Mapped 50%</span><div class="bar"><span style="width:50.0%;background:#15803d" title="Mapped: 3"></span><span style="width:50.0%;background:#7c3aed" title="Cross-cutting: 3"></span></div><div class="legend"><span class="chip"><i style="background:#15803d"></i>Mapped 3</span><span class="chip"><i style="background:#7c3aed"></i>Cross-cutting 3</span></div></div>
+</section><section class="cap">
+<div class="head"><span class="id">8</span><div><h3>Operational reporting to e-Sys</h3><p class="desc">Ability to make completed investigation work visible in e-Sys reporting.</p></div></div>
+<div class="grid">
+ <div><h5>Sub-capabilities</h5><ul class="subs"><li>Activity synchronisation to e-Sys<ul class="ev"><li>Send activity to e-Sys</li><li>Map actions to e-Sys action codes</li></ul></li></ul></div>
+ <div><h5>Realised by (process models)</h5><details><summary>Synchronise investigation activity to e-Sys <span class="n">(8 activities)</span></summary><ul><li>Collect completed actions and time</li><li>Map actions to e-Sys action codes</li><li>Send activity to e-Sys</li><li>Mark records as sent</li><li>Receive e-Sys load result</li><li>Record e-Sys load results</li><li>Route rejected records to exception view</li><li>Record synchronisation failure</li></ul></details></div>
+</div>
+<div class="req"><span class="lbl">Requirements: 10 · Mapped 50%</span><div class="bar"><span style="width:50.0%;background:#15803d" title="Mapped: 5"></span><span style="width:20.0%;background:#b45309" title="Partial: 2"></span><span style="width:30.0%;background:#7c3aed" title="Cross-cutting: 3"></span></div><div class="legend"><span class="chip"><i style="background:#15803d"></i>Mapped 5</span><span class="chip"><i style="background:#b45309"></i>Partial 2</span><span class="chip"><i style="background:#7c3aed"></i>Cross-cutting 3</span></div></div>
+</section>
+</div>
+<footer>Source: L2 process models and requirement step mappings in the uploaded viewer file. Capability groupings and sub-capabilities are an analytical grouping, to be confirmed.</footer>
+</body></html>
